@@ -23,7 +23,7 @@ public class SplineRoad : MonoBehaviour
     public const string WidthDataKey = "RoadWidth";
     // Bump whenever the mesh-building code changes: it's part of the fingerprint, so every road
     // rebakes once by itself instead of keeping a mesh made by the old code.
-    private const int MeshBuilderVersion = 2; // 2 = end caps on open sections
+    private const int MeshBuilderVersion = 4; // 4 = side/bottom UVs swapped and flipped so the texture is upright; 3 = side/bottom UVs swapped (texture runs along the road); 2 = end caps on open sections
 
     [Header("Baking")]
     [Tooltip("On: the mesh rebuilds by itself whenever a knot, width or field changes. " +
@@ -156,16 +156,18 @@ public class SplineRoad : MonoBehaviour
             previous = center;
             float v = distance * uvTilingPerUnit;
 
-            AddVertex(topLeft, up, 0f);        AddVertex(topRight, up, 1f);
-            AddVertex(bottomLeft, -up, 0f);    AddVertex(bottomRight, -up, 1f);
-            AddVertex(topLeft, -rightDir, 0f); AddVertex(bottomLeft, -rightDir, 1f);
-            AddVertex(topRight, rightDir, 0f); AddVertex(bottomRight, rightDir, 1f);
+            // Top keeps u across / v along the road. Bottom and walls (side material) swap them,
+            // so the side texture runs horizontally along the road instead of vertically.
+            AddVertex(topLeft, up, 0f, false);        AddVertex(topRight, up, 1f, false);
+            AddVertex(bottomLeft, -up, 0f, true);     AddVertex(bottomRight, -up, 1f, true);
+            AddVertex(topLeft, -rightDir, 0f, true);  AddVertex(bottomLeft, -rightDir, 1f, true);
+            AddVertex(topRight, rightDir, 0f, true);  AddVertex(bottomRight, rightDir, 1f, true);
 
-            void AddVertex(Vector3 position, Vector3 normal, float u)
+            void AddVertex(Vector3 position, Vector3 normal, float u, bool swapUv)
             {
                 vertices.Add(position);
                 normals.Add(normal);
-                uvs.Add(new Vector2(u, v));
+                uvs.Add(swapUv ? new Vector2(v, 1f - u) : new Vector2(u, v));
             }
         }
 

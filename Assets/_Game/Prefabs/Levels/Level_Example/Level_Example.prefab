@@ -2556,7 +2556,7 @@ MonoBehaviour:
   topMaterial: {fileID: 2100000, guid: 1d57db5d384e51a47a8d9ae120700f53, type: 2}
   sideMaterial: {fileID: 2100000, guid: 6630fed46c4bf944aba2bf153353c3de, type: 2}
   bakedMesh: {fileID: 4300000, guid: e4f687b5200f9e14cafd2a0d58d9bd31, type: 2}
-  bakedHash: 1769726873
+  bakedHash: 1330165659
 --- !u!1 &5799434269552181206
 GameObject:
   m_ObjectHideFlags: 0

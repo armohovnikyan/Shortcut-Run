@@ -134,7 +134,7 @@ MonoBehaviour:
   thickness: 8
   uvTilingPerUnit: 0.55
   topMaterial: {fileID: 2100000, guid: 1d57db5d384e51a47a8d9ae120700f53, type: 2}
-  sideMaterial: {fileID: 2100000, guid: 22194c14e68a0644b9ea54af6973937a, type: 2}
+  sideMaterial: {fileID: 2100000, guid: d993e3fbd1c879f4384c0a342438dbd3, type: 2}
 --- !u!1 &5131747178156220931
 GameObject:
   m_ObjectHideFlags: 0

@@ -84,6 +84,17 @@ public class WaypointNavigator
     }
 
     /// <summary>
+    /// The NPC took off from a jump pad and will come down near checkpoint `index` — skip the route in between.
+    /// Never moves the route backwards.
+    /// </summary>
+    public void BeginShortcutTo(int index)
+    {
+        if (State == NavigationState.Finished) return;
+        _currentIndex = Mathf.Clamp(Mathf.Max(index, _currentIndex), 0, _checkpoints.Length - 1);
+        State = NavigationState.Shortcutting;
+    }
+
+    /// <summary>
     /// The NPC is standing on real road again after crossing a gap — go back to following the route
     /// from here. Normally ends a shortcut long before the checkpoint itself is reached.
     /// </summary>

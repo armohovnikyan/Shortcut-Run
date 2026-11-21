@@ -47,6 +47,7 @@ public class RunnerSpawner
         CollectableBoard[] boards = boardCollecting != null
             ? level.GetComponentsInChildren<CollectableBoard>()
             : null;
+        JumpPad[] jumpPads = level.GetComponentsInChildren<JumpPad>(); // already placed for this run (RunManager.Prepare)
 
         for (int i = 0; i < plan.npcs.Count; i++)
         {
@@ -55,6 +56,7 @@ public class RunnerSpawner
             npc.ApplySkin(NextSkin()); // no skins set = keeps the model baked into the prefab
             npc.SetPath(level.BuildNpcCheckpoints()); // own list = own random side through each loop
             npc.SetBoardCollecting(boardCollecting, boards);
+            npc.SetJumpPads(jumpPads);
         }
         return Player;
     }
