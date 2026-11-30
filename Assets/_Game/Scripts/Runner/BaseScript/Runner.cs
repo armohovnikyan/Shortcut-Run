@@ -61,7 +61,9 @@ public abstract class Runner : MonoBehaviour, IRunner
     /// the moment the runner is back on the road, which is exactly where the other runners are.</summary>
     public bool CanKnockOut => IsRunning && !HasFallen && (boostOn || speedBoost.Amount > 0f);
 
-    public float CurrentSpeed => (speedBoost.SpeedFrom(baseSpeed) + speedBonus) * boardCarrier.CarryMultiplier;
+    /// <summary>The run boost buff is on (AddSpeedBonus), for effects.</summary>
+    public bool HasSpeedBonus => speedBonusTimeLeft > 0f;
+    public float CurrentSpeed =>(speedBoost.SpeedFrom(baseSpeed) + speedBonus) * boardCarrier.CarryMultiplier;
 
     /// <summary>Metres of gap the boards in hand can bridge right now.</summary>
     public float BridgeReach => placeableBoardPrefab == null

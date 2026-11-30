@@ -201,6 +201,7 @@ public class RunManager : MonoBehaviour
             Log($"reached x{multiplier}");
             MultiplierReached?.Invoke(multiplier);
         };
+        bonus.PlatformReached += platform => platform.PlayReached();
 
         Log("1st place — bonus round");
         BonusStarted?.Invoke();

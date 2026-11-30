@@ -20,4 +20,7 @@ MonoBehaviour:
   boardLayers:
     serializedVersion: 2
     m_Bits: 512
+  flySpeed: 18
+  flyArc: 1.2
+  flyStagger: 0.04
   duration: 5

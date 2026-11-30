@@ -17,6 +17,11 @@ public class GameHaptics : MonoBehaviour
     [SerializeField, Range(1, 100)] private int pickupMilliseconds = 20;
     [SerializeField, Range(0.01f, 1f)] private float pickupStrength = 0.45f;
 
+    [Header("Using a buff")]
+    [SerializeField, Range(1, 100)] private int buffMilliseconds = 35;
+    [SerializeField, Range(0.01f, 1f)] private float buffStrength = 0.7f;
+
+    private GameManager game;
     private RunManager run;
     private GameSettings settings;
     private Player player;
@@ -25,9 +30,11 @@ public class GameHaptics : MonoBehaviour
     /// <summary>Called once by GameBootstrap.</summary>
     public void Bind(GameManager game)
     {
+        this.game = game;
         settings = game.Settings;
         run = game.Run;
         run.PlayerSpawned += OnPlayerSpawned;
+        game.BuffUsed += OnBuffUsed;
 
         // GameManager may have spawned the player before Bind ran (Start order isn't fixed).
         if (run.Player != null) OnPlayerSpawned(run.Player);
@@ -36,8 +43,11 @@ public class GameHaptics : MonoBehaviour
     private void OnDestroy()
     {
         if (run != null) run.PlayerSpawned -= OnPlayerSpawned;
+        if (game != null) game.BuffUsed -= OnBuffUsed;
         ReleasePlayer();
     }
+
+    private void OnBuffUsed(Buff buff) => Tap(buffMilliseconds, buffStrength);
 
     private void OnPlayerSpawned(Player spawned)
     {

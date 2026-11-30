@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
     [Header("Buffs")]
     [SerializeField] private RunBoostSO runBoost;
     [Tooltip("Which magnet the magnet button uses. One Shot = one sweep; Timed = stays on for its duration. Set before Play.")]
-    [SerializeField] private MagnetKind magnet = MagnetKind.OneShot;
+    [SerializeField] private MagnetKind magnet = MagnetKind.Timed;
     [SerializeField] private BoardMagnetSO boardMagnet;
     [SerializeField] private TimedMagnetSO timedMagnet;
 
@@ -53,6 +53,8 @@ public class GameManager : MonoBehaviour
     public event Action<RunResult, int> RewardReady;
     /// <summary>The player fell during the race: open the game-over panel.</summary>
     public event Action GameOver;
+    /// <summary>An in-run buff button worked: a piece was spent on the player (for haptics).</summary>
+    public event Action<Buff> BuffUsed;
 
     private void Awake()
     {
@@ -72,6 +74,13 @@ public class GameManager : MonoBehaviour
         OfflineEarnUpgrade = new Upgrade(offlineEarnUpgrade, Save);
 
         BoardMagnetSO magnetAsset = magnet == MagnetKind.Timed ? timedMagnet : boardMagnet;
+        if (magnetAsset == null)
+        {
+            // The chosen magnet isn't assigned: use the other one rather than having no magnet at all.
+            magnetAsset = magnet == MagnetKind.Timed ? boardMagnet : timedMagnet;
+            if (magnetAsset != null)
+                Debug.LogError($"{name}: no {magnet} magnet asset assigned — using {magnetAsset.name} instead. Assign it on the Game Manager.", this);
+        }
         if (runBoost == null || magnetAsset == null)
             Debug.LogError($"{name}: Game Manager is missing a Buff asset — that buff can't be bought or used.", this);
         RunBoost = new Buff(runBoost, Save);
@@ -129,6 +138,7 @@ public class GameManager : MonoBehaviour
         if (!CanUseBuffs || !buff.TryUse(runManager.Player)) return false;
 
         Log($"buff used — {buff.Count} left");
+        BuffUsed?.Invoke(buff);
         return true;
     }
 

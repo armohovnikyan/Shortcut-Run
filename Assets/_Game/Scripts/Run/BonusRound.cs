@@ -18,6 +18,8 @@ public class BonusRound
     public Transform StandPoint { get; private set; }
 
     public event Action<int> MultiplierReached;
+    /// <summary>Same moment as MultiplierReached, with the platform landed on.</summary>
+    public event Action<MultiplierPlatform> PlatformReached;
 
     public BonusRound(Transform finishStandPoint, int lastMultiplier)
     {
@@ -36,6 +38,7 @@ public class BonusRound
             Multiplier = platform.Multiplier;
             StandPoint = platform.StandPoint;
             MultiplierReached?.Invoke(Multiplier);
+            PlatformReached?.Invoke(platform);
         }
 
         if (Multiplier >= lastMultiplier) return true;

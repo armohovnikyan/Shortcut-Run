@@ -5,12 +5,17 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "TimedMagnet", menuName = "Scriptable Objects/Buffs/Timed Magnet")]
 public class TimedMagnetSO : BoardMagnetSO
 {
-    [Tooltip("Seconds the magnet stays on. The cooldown starts after this.")]
+    // Own header: without it this shows up under the base class's "Flight to the hands" header and reads like
+    // a flight setting. It is not: it's how long the magnet keeps pulling.
+    [Header("Magnet time")]
+    [Tooltip("Seconds the magnet stays on and keeps pulling planks in. Not the planks' flight — that's Fly Speed. " +
+             "The cooldown starts after this.")]
     [SerializeField, Min(0f)] private float duration = 5f;
 
     public override float Apply(Player player)
     {
         Sweep(player);
+        ShowAura(player, duration);
         return duration;
     }
 
