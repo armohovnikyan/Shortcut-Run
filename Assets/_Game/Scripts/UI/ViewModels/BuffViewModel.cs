@@ -42,8 +42,8 @@ public class BuffViewModel : IDisposable
     /// <summary>Menu button pressed.</summary>
     public void Buy() => game.BuyBuff(buff);
 
-    /// <summary>In-run button pressed.</summary>
-    public void Use() => game.UseBuff(buff);
+    /// <summary>In-run button pressed. False = it couldn't be used (not racing, none left, cooling down).</summary>
+    public bool Use() => game.UseBuff(buff);
 
     /// <summary>The race started (true) or is over for the player (false).</summary>
     public void SetRaceActive(bool active)

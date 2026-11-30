@@ -424,6 +424,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2599085498590162852}
   - component: {fileID: 936315162001269293}
+  - component: {fileID: 306588115172433115}
   m_Layer: 6
   m_Name: BonusPlatform
   m_TagString: Untagged
@@ -466,3 +467,35 @@ MonoBehaviour:
   standPoint: {fileID: 5880639841990099467}
   viewPoint: {fileID: 2953227941752317483}
   label: {fileID: 1858660728382626949}
+  body: {fileID: 2841620138348456277}
+  colors:
+  - {r: 1, g: 0.33, b: 0.33, a: 1}
+  - {r: 1, g: 0.6, b: 0.2, a: 1}
+  - {r: 1, g: 0.85, b: 0.2, a: 1}
+  - {r: 0.45, g: 0.85, b: 0.3, a: 1}
+  - {r: 0.15, g: 0.8, b: 0.55, a: 1}
+  - {r: 0.35, g: 0.5, b: 1, a: 1}
+  - {r: 0.68, g: 0.42, b: 1, a: 1}
+  - {r: 1, g: 0.42, b: 0.75, a: 1}
+  shine: {fileID: 306588115172433115}
+--- !u!114 &306588115172433115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8173532647275697626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d93ca7ab9cd1ee418cfc5b060829ca2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlatformShine
+  material: {fileID: 2100000, guid: cbc62bd7910b5414c9d336da33d578a1, type: 2}
+  ringTexture: {fileID: 2800000, guid: 428e2844eb7fc474ea88e302d2f5f78e, type: 3}
+  flashTexture: {fileID: 2800000, guid: 5b33d312e7261714c9eaaf33db336e8b, type: 3}
+  body: {fileID: 2841620138348456277}
+  height: 0.03
+  duration: 0.65
+  secondRingDelay: 0.14
+  startSize: 0.1
+  color: {r: 1, g: 1, b: 0.9, a: 1}
