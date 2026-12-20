@@ -24,6 +24,8 @@ public class PlatformShine : MonoBehaviour
     [SerializeField, Min(0f)] private float secondRingDelay = 0.14f;
     [Tooltip("Size the rings start at, as a part of the platform's width.")]
     [SerializeField, Range(0f, 1f)] private float startSize = 0.1f;
+    [Tooltip("Size the rings grow to, as a part of the platform's width. 1 = the rim.")]
+    [SerializeField, Range(0.1f, 1.5f)] private float endSize = 0.75f;
     [SerializeField] private Color color = new Color(1f, 1f, 0.9f, 1f);
 
     private static Mesh quadMesh;
@@ -40,7 +42,9 @@ public class PlatformShine : MonoBehaviour
         if (ringA == null) Build();
 
         Bounds bounds = body != null ? body.bounds : new Bounds(transform.position, Vector3.one * 3f);
-        diameter = Mathf.Min(bounds.size.x, bounds.size.z);
+        // Bounds are in world metres but the quads are our children: undo our own scale (levels are scaled up).
+        float scale = Mathf.Max(0.0001f, Mathf.Abs(transform.lossyScale.x));
+        diameter = Mathf.Min(bounds.size.x, bounds.size.z) / scale;
 
         age = 0f;
         SetVisible(true);
@@ -100,7 +104,7 @@ public class PlatformShine : MonoBehaviour
 
         // Centre flash: pops up quickly and is gone by a third of the way.
         float f = Mathf.Clamp01(age / (duration * 0.35f));
-        Draw(flash, flashTexture, diameter * Mathf.Lerp(0.3f, 0.75f, f), (1f - f) * (1f - f) * 0.9f);
+        Draw(flash, flashTexture, diameter * endSize * Mathf.Lerp(0.3f, 0.75f, f), (1f - f) * (1f - f) * 0.9f);
     }
 
     private void DrawRing(Renderer ring, float t, float strength)
@@ -109,8 +113,8 @@ public class PlatformShine : MonoBehaviour
         float grow = 1f - (1f - t) * (1f - t) * (1f - t);   // fast out of the centre, slowing at the edge
         float fadeIn = Mathf.Clamp01(t / 0.12f);
         float fadeOut = 1f - t * t;
-        // The ring texture's bright line sits at 85% of the quad, so 1.12 puts it just inside the rim at full size.
-        Draw(ring, ringTexture, diameter * 1.12f * Mathf.Lerp(startSize, 1f, grow), fadeIn * fadeOut * strength);
+        // The ring texture's bright line sits at 85% of the quad, so 1.12 puts it at End Size of the platform's width.
+        Draw(ring, ringTexture, diameter * 1.12f * Mathf.Lerp(startSize, endSize, grow), fadeIn * fadeOut * strength);
     }
 
     private void Draw(Renderer quad, Texture2D texture, float size, float alpha)

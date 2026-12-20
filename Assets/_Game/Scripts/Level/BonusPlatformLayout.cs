@@ -27,8 +27,11 @@ public class BonusPlatformLayout : MonoBehaviour
     [Header("Placement (Generate Layout)")]
     [Tooltip("Metres forward from this object to the centre of the first platform.")]
     [SerializeField, Min(0f)] private float firstGap = 1f;
-    [Tooltip("Metres forward between platform centres, x2 … second to last.")]
+    [Tooltip("Shortest distance forward between platform centres, x2 … second to last.")]
     [SerializeField, Min(0f)] private float gap = 1.1f;
+    [Tooltip("Longest distance forward between platform centres. Each gap is picked at random between " +
+             "Gap and this (from the seed), so some platforms are close and some far. Equal to Gap = all the same.")]
+    [SerializeField, Min(0f)] private float maxGap = 1.1f;
     [Tooltip("Metres forward from the second to last platform's centre to the last platform's centre.")]
     [SerializeField, Min(0f)] private float lastGap = 3f;
     [Tooltip("Sideways offset from the centre line, between X (min) and Y (max). Negative = left.")]
@@ -92,12 +95,13 @@ public class BonusPlatformLayout : MonoBehaviour
 
         // Perlin noise along the row: neighbours get related offsets, so the row drifts instead of jittering.
         var offset = new Vector2((seed % 997) * 7.31f, (seed % 991) * 3.17f);
+        var gaps = new System.Random(seed);
         float z = 0f;
         for (int multiplier = firstMultiplier; multiplier <= lastMultiplier; multiplier++)
         {
             int index = multiplier - firstMultiplier;
             bool last = multiplier == lastMultiplier;
-            z += index == 0 ? firstGap : last ? lastGap : gap;
+            z += NextGap(index, last, gaps);
 
             float noise = Mathf.InverseLerp(0.2f, 0.8f, Mathf.PerlinNoise(offset.x + index * sideVariation, offset.y));
             float x = Mathf.Lerp(sideRange.x, sideRange.y, noise);
@@ -115,8 +119,33 @@ public class BonusPlatformLayout : MonoBehaviour
         Debug.Log($"{name}: generated x{firstMultiplier} … x{lastMultiplier} (seed {seed}). Re-bake the NavMeshSurface.", this);
     }
 
+    /// <summary>Editor: new random distances between the existing platforms (same seed = same distances).
+    /// Keeps their sideways positions and everything else — only moves them forward/back (undoable).</summary>
+    public void Respace()
+    {
+        var gaps = new System.Random(seed);
+        float z = 0f;
+        for (int i = 0; i < platforms.Count; i++)
+        {
+            z += NextGap(i, i == platforms.Count - 1, gaps);
+            if (platforms[i] == null) continue;
+            Undo.RecordObject(platforms[i].transform, "Respace Bonus Layout");
+            Vector3 p = platforms[i].transform.localPosition;
+            platforms[i].transform.localPosition = new Vector3(p.x, p.y, z);
+        }
+    }
+
+    private float NextGap(int index, bool last, System.Random random)
+    {
+        float t = (float)random.NextDouble(); // drawn for every platform, so Generate and Respace give the same gaps
+        if (index == 0) return firstGap;
+        if (last) return lastGap;
+        return Mathf.Lerp(gap, maxGap, t);
+    }
+
     private void OnValidate()
     {
+        if (maxGap < gap) maxGap = gap;
         if (lastMultiplier < firstMultiplier) lastMultiplier = firstMultiplier;
         if (sideRange.y < sideRange.x) sideRange.y = sideRange.x;
     }

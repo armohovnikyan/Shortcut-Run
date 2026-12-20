@@ -18,5 +18,8 @@ public class BonusPlatformLayoutEditor : Editor
             if (GUILayout.Button("Generate Layout")) layout.Generate();
             if (GUILayout.Button("Randomize")) layout.Randomize();
         }
+        if (GUILayout.Button(new GUIContent("Respace Only",
+                "New distances (Gap … Max Gap) for the platforms already placed. Keeps their sideways positions.")))
+            layout.Respace();
     }
 }

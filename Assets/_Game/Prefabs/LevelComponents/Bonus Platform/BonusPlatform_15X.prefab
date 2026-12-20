@@ -24,6 +24,14 @@ PrefabInstance:
       propertyPath: colors.Array.data[0].g
       value: 0.78
       objectReference: {fileID: 0}
+    - target: {fileID: 2528889972766427767, guid: 95f1602bcc08c1c4692c287909243887, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5428572
+      objectReference: {fileID: 0}
+    - target: {fileID: 2528889972766427767, guid: 95f1602bcc08c1c4692c287909243887, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5428572
+      objectReference: {fileID: 0}
     - target: {fileID: 2599085498590162852, guid: 95f1602bcc08c1c4692c287909243887, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -94,11 +102,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7314181843289736257, guid: 95f1602bcc08c1c4692c287909243887, type: 3}
       propertyPath: m_LocalScale.x
-      value: 7
+      value: 7.2000003
       objectReference: {fileID: 0}
     - target: {fileID: 7314181843289736257, guid: 95f1602bcc08c1c4692c287909243887, type: 3}
       propertyPath: m_LocalScale.z
-      value: 7
+      value: 7.2000003
       objectReference: {fileID: 0}
     - target: {fileID: 8173532647275697626, guid: 95f1602bcc08c1c4692c287909243887, type: 3}
       propertyPath: m_Name

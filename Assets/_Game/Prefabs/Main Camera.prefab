@@ -159,6 +159,6 @@ MonoBehaviour:
   backPerStep: 2
   upPerStep: 1.6
   pitchPerStep: 1.5
-  maxSteps: 8
+  maxSteps: 5
   offsetSmoothSpeed: 1
   finishMoveSpeed: 3

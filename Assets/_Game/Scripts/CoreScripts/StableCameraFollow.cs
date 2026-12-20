@@ -33,7 +33,7 @@ public class StableCameraFollow : MonoBehaviour
     [SerializeField] float upPerStep = 1.6f;   // same ratio as the offset (8:10), so the player keeps its spot on screen
     [Tooltip("Extra downward tilt per step, in degrees, so the road ahead and the stack stay in view.")]
     [SerializeField] float pitchPerStep = 1.5f;
-    [Tooltip("Cap: 8 steps × 20 boards = the camera stops growing at 160 boards.")]
+    [Tooltip("Cap: how far the camera can pull back. E.g. 5 steps × 20 boards = it stops growing at 100 boards.")]
     [SerializeField] int maxSteps = 8;
     [SerializeField] float offsetSmoothSpeed = 2f;
 
