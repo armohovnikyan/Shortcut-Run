@@ -301,7 +301,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8a6490c89bb6f8642926416f412c5fda, type: 2}
+  - {fileID: 2100000, guid: 6544a06809df87844bdca1a15b61fe44, type: 2}
   - {fileID: 2100000, guid: b58edd7663b25bd4aa8842557a4a37bd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -1215,7 +1215,7 @@ MonoBehaviour:
   roadThickness: 1
   samplesPerMeter: 1
   uvTilingPerUnit: 1.1
-  topMaterial: {fileID: 2100000, guid: 8a6490c89bb6f8642926416f412c5fda, type: 2}
+  topMaterial: {fileID: 2100000, guid: 6544a06809df87844bdca1a15b61fe44, type: 2}
   sideMaterial: {fileID: 2100000, guid: b58edd7663b25bd4aa8842557a4a37bd, type: 2}
   bakedMesh: {fileID: 4300000, guid: b860f0dc2a0787a4ca1ca13f3804d389, type: 2}
   bakedHash: 294688101
